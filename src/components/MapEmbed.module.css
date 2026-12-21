@@ -1,0 +1,90 @@
+/* Celular: tarjeta del plano de papel (el escritorio usa el iframe sin filtros) */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  color: var(--tinta);
+  background: var(--papel);
+}
+.plano {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* El pin cae en (200,180) del viewBox 400×360, centrado y con slice */
+.pin {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -100%);
+}
+.pinSvg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(3px 3px 0 var(--tinta));
+  transform-origin: 50% 100%;
+  animation: tecla 3.2s var(--ease-rodillo) infinite;
+}
+/* Pilar 4: el pin se hunde como tecla y regresa */
+@keyframes tecla {
+  0%, 70%, 100% { transform: translateY(0); }
+  76% { transform: translateY(4px) scaleY(0.94); }
+  84% { transform: translateY(-6px); }
+  92% { transform: translateY(0); }
+}
+.vapor path {
+  animation: vapor 2.4s ease-in-out infinite;
+}
+.vapor path:nth-child(2) { animation-delay: 0.4s; }
+.vapor path:nth-child(3) { animation-delay: 0.8s; }
+@keyframes vapor {
+  0%, 100% { opacity: 0.2; transform: translateY(1px); }
+  50% { opacity: 1; transform: translateY(-1.5px); }
+}
+
+/* Ficha de biblioteca con la dirección */
+.ficha {
+  position: relative;
+  z-index: 1;
+  margin: var(--s-3);
+  padding: var(--s-4);
+  background: var(--papel);
+  border: 2px solid var(--tinta);
+  box-shadow: 4px 4px 0 var(--tinta);
+}
+.etiqueta {
+  margin: 0 0 var(--s-2);
+  color: var(--gris-tinta);
+}
+.addr {
+  margin: 0 0 var(--s-4);
+  font-family: var(--f-tecla);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.btns {
+  display: flex;
+  gap: var(--s-3);
+}
+.btns :global(.btn) {
+  min-height: 46px;
+  padding-inline: 1rem;
+}
+.grow {
+  flex: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pinSvg,
+  .vapor path {
+    animation: none;
+  }
+}

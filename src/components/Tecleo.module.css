@@ -1,0 +1,24 @@
+.tecleo {
+  position: relative;
+}
+.cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.06em;
+  vertical-align: -0.12em;
+  background: currentColor;
+  opacity: 0.85;
+}
+.parpadea {
+  animation: parpadeo 1.05s steps(1) infinite;
+}
+/* el resto del texto ocupa su lugar para que el bloque no salte de alto */
+.fantasma {
+  opacity: 0;
+}
+@keyframes parpadeo {
+  50% {
+    opacity: 0;
+  }
+}

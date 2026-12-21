@@ -1,0 +1,93 @@
+.taza {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-5);
+}
+.escena {
+  position: relative;
+  width: min(100%, 340px);
+  padding-top: 70px;
+}
+.vapor {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 62%;
+  height: 90px;
+  fill: none;
+  stroke: var(--papel);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+.vaso {
+  position: relative;
+  width: 78%;
+}
+.cuerpo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background:
+    radial-gradient(120% 60% at 30% 20%, #fff 0, #f7f3ea 45%, #e6dfd0 100%);
+  border-radius: 6px 6px 28% 28% / 6px 6px 10% 10%;
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+  box-shadow: inset -18px 0 30px rgba(0, 0, 0, 0.12);
+  display: grid;
+  place-items: center;
+  padding: 14% 13% 16%;
+}
+.cuerpo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: linear-gradient(#d9d0bd, #f3eee3);
+  border-radius: 50%;
+}
+.asa {
+  position: absolute;
+  right: -24%;
+  top: 12%;
+  width: 30%;
+  fill: none;
+  stroke: #ebe4d6;
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+.verso {
+  margin: 0;
+  color: #1c1712;
+  font-family: var(--f-mano);
+  font-size: clamp(1.05rem, 0.9rem + 0.8vw, 1.35rem);
+  line-height: 1.25;
+  text-align: center;
+  transform: rotate(-2deg);
+}
+.verso p {
+  margin: 0 0 0.6rem;
+}
+.verso footer {
+  font-size: 0.95em;
+  text-align: right;
+}
+.plato {
+  width: 100%;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #3a332c, #1f1a16);
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.4);
+}
+.pie {
+  text-align: center;
+}
+.nota {
+  font-family: var(--f-tecla);
+  font-size: var(--t-xs);
+  letter-spacing: 0.06em;
+  opacity: 0.8;
+  margin-bottom: var(--s-4);
+}

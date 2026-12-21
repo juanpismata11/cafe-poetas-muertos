@@ -1,0 +1,270 @@
+/* NAV — póster nocturno (Pilar 1) */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--tinta);
+  color: var(--papel);
+  border-bottom: 3px solid var(--carpe);
+}
+.navIn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-h);
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+}
+.marcaTexto {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.02rem;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.marcaTexto small {
+  display: block;
+  font-family: var(--f-tecla);
+  font-weight: 400;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: var(--carpe);
+  margin-bottom: 3px;
+}
+.links {
+  display: none;
+}
+.hamburguesa {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.lineas,
+.lineas::before,
+.lineas::after {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--papel);
+  transition: transform 0.3s var(--ease-rodillo), background 0.2s;
+}
+.lineas {
+  position: relative;
+}
+.lineas::before,
+.lineas::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+.lineas::before {
+  top: -8px;
+}
+.lineas::after {
+  top: 8px;
+  width: 16px;
+}
+.lineas[data-abierto='true'] {
+  background: transparent;
+}
+.lineas[data-abierto='true']::before {
+  transform: translateY(8px) rotate(45deg);
+  background: var(--carpe);
+}
+.lineas[data-abierto='true']::after {
+  transform: translateY(-8px) rotate(-45deg);
+  width: 26px;
+  background: var(--carpe);
+}
+
+.movil {
+  position: fixed;
+  inset: calc(var(--nav-h) + 3px) 0 0 0;
+  z-index: 45;
+  background: var(--tinta);
+  color: var(--papel);
+  padding: var(--s-6) var(--margen);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.movil ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.movil li {
+  border-bottom: 1px solid rgba(239, 233, 221, 0.15);
+}
+.movil a {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  font-family: var(--f-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.movil a[aria-current='page'] {
+  color: var(--carpe);
+}
+.num {
+  font-family: var(--f-tecla);
+  font-size: 0.8rem;
+  color: var(--carpe);
+}
+.movilVerso {
+  font-family: var(--f-mano);
+  font-size: 1.4rem;
+  color: var(--carpe);
+  margin-bottom: 5rem;
+}
+
+@media (min-width: 960px) {
+  .hamburguesa {
+    display: none;
+  }
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 1.9rem;
+    font-family: var(--f-tecla);
+    font-size: 0.92rem;
+  }
+  .links a:not(.navCta) {
+    text-decoration: none;
+    position: relative;
+    padding: 0.3rem 0;
+  }
+  .links a:not(.navCta)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: var(--carpe);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease-rodillo);
+  }
+  .links a:not(.navCta):hover::after,
+  .activo::after {
+    transform: scaleX(1) !important;
+  }
+  .activo {
+    color: var(--carpe);
+  }
+  .navCta {
+    min-height: 40px !important;
+    padding: 0.5em 1.1em !important;
+    font-size: 0.8rem !important;
+  }
+}
+
+/* PIE — la barra de lámina acanalada */
+.pie {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 22px),
+    var(--lamina);
+  color: var(--papel);
+  padding: var(--s-8) 0 var(--s-7);
+  border-top: 6px solid var(--carpe);
+}
+.pieIn {
+  display: grid;
+  gap: var(--s-6);
+}
+.pieMarca svg {
+  margin-bottom: var(--s-4);
+}
+.pieLema {
+  font-family: var(--f-tecla);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--carpe);
+  margin-bottom: 0.4rem;
+}
+.pieVerso {
+  font-family: var(--f-texto);
+  font-style: italic;
+  font-size: 1.15rem;
+  max-width: 22ch;
+}
+.pieTit {
+  font-family: var(--f-tecla);
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--carpe);
+  margin-bottom: var(--s-3);
+  font-weight: 700;
+}
+.pie address {
+  font-style: normal;
+  margin-bottom: var(--s-3);
+}
+.horas,
+.redes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--f-tecla);
+  font-size: 0.92rem;
+}
+.horas li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.18rem 0;
+  border-bottom: 1px dotted rgba(239, 233, 221, 0.25);
+}
+.redes li {
+  margin-bottom: 0.55rem;
+}
+@media (max-width: 959px) {
+  .redes li {
+    margin-bottom: 0;
+  }
+  .redes a,
+  .pie :global(.enlace) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+.redes a {
+  text-underline-offset: 4px;
+  text-decoration-color: var(--carpe);
+}
+.colofon {
+  margin-top: var(--s-7);
+  padding-top: var(--s-4);
+  border-top: 1px solid rgba(239, 233, 221, 0.15);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--f-tecla);
+  font-size: var(--t-xs);
+  opacity: 0.75;
+}
+@media (min-width: 760px) {
+  .pieIn {
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  }
+  .pie {
+    padding-bottom: var(--s-6);
+  }
+}

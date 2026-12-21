@@ -1,0 +1,248 @@
+.h2 {
+  font-size: var(--t-2xl);
+  margin: var(--s-4) 0 var(--s-5);
+  max-width: 16ch;
+}
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-5);
+  margin-top: var(--s-5);
+}
+
+.cab {
+  padding: var(--s-7) 0 var(--s-8);
+  overflow: hidden;
+}
+.cabIn {
+  display: grid;
+  gap: var(--s-7);
+  align-items: center;
+}
+.h1 {
+  font-size: var(--t-3xl);
+  font-weight: 800;
+  line-height: 0.95;
+  margin: var(--s-4) 0 var(--s-5);
+}
+.h1 em {
+  display: block;
+  color: var(--carpe);
+  font-weight: 500;
+}
+.lede {
+  font-size: var(--t-lg);
+  color: #d9d1c2;
+  max-width: 42ch;
+}
+.lede b {
+  color: var(--carpe);
+  font-family: var(--f-tecla);
+}
+.cabFoto {
+  width: 84%;
+  justify-self: end;
+}
+@media (min-width: 900px) {
+  .cabIn {
+    grid-template-columns: 6fr 5fr;
+  }
+}
+
+.mau {
+  padding: var(--s-9) 0;
+}
+.mauIn {
+  display: grid;
+  gap: var(--s-6);
+  position: relative;
+  z-index: 1;
+}
+.mauFoto {
+  width: 78%;
+}
+.mauTexto p {
+  max-width: 46ch;
+}
+@media (min-width: 860px) {
+  .mauIn {
+    grid-template-columns: 4fr 6fr;
+    gap: var(--s-8);
+    align-items: center;
+  }
+  .mauFoto {
+    width: 100%;
+  }
+}
+
+/* La pared de nichos: banda de ladrillo */
+.pared {
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 2px, transparent 2px 26px),
+    linear-gradient(var(--ladrillo-osc), #5e2311);
+  color: var(--papel);
+  padding: var(--s-9) 0;
+}
+.paredCab {
+  max-width: 560px;
+  margin-bottom: var(--s-7);
+}
+.paredCab p:not(:global(.ficha)) {
+  color: #f1dfd3;
+}
+.nichos {
+  display: grid;
+  gap: var(--s-6);
+}
+.nicho:nth-child(odd) {
+  width: 86%;
+}
+.nicho:nth-child(even) {
+  width: 86%;
+  justify-self: end;
+}
+@media (min-width: 760px) {
+  .nichos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-6);
+    align-items: start;
+  }
+  .nicho:nth-child(n) {
+    width: 100%;
+  }
+  .nicho:nth-child(2) {
+    margin-top: var(--s-8);
+  }
+}
+
+.tazas {
+  padding: var(--s-9) 0;
+}
+.tazasIn {
+  display: grid;
+  gap: var(--s-7);
+  position: relative;
+  z-index: 1;
+  align-items: center;
+}
+.tazasTexto p {
+  max-width: 42ch;
+}
+.verso {
+  margin: var(--s-6) 0 var(--s-2);
+  font-family: var(--f-tecla);
+  font-size: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
+  line-height: 1.45;
+  max-width: 30ch;
+  padding-left: var(--s-4);
+  border-left: 4px solid var(--ladrillo);
+}
+.firma {
+  font-style: italic;
+  color: var(--gris-tinta);
+}
+.tazaFoto img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 45%;
+  border: 2px solid var(--tinta);
+  box-shadow: 12px 12px 0 var(--carpe), 12px 12px 0 2px var(--tinta);
+}
+@media (min-width: 860px) {
+  .tazasIn {
+    grid-template-columns: 6fr 5fr;
+  }
+}
+
+.vitrina {
+  padding: var(--s-9) 0;
+}
+.vitrinaCab {
+  margin-bottom: var(--s-6);
+}
+.tira {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--s-3);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 72%;
+  gap: var(--s-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--carpe) transparent;
+}
+.tira li {
+  scroll-snap-align: start;
+}
+.tira figure {
+  margin: 0;
+}
+.tira img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.tira figcaption {
+  margin-top: var(--s-2);
+  font-family: var(--f-tecla);
+  font-size: var(--t-sm);
+  color: #d9d1c2;
+}
+@media (min-width: 860px) {
+  .tira {
+    grid-auto-flow: row;
+    grid-template-columns: 1.2fr 1fr 1fr 0.9fr;
+    overflow: visible;
+    align-items: end;
+  }
+  .tira li:nth-child(2) img {
+    aspect-ratio: 1 / 1;
+  }
+  .tira li:nth-child(4) img {
+    aspect-ratio: 3 / 5;
+  }
+}
+
+.dicen {
+  padding: var(--s-9) 0;
+}
+.dicenIn {
+  display: grid;
+  gap: var(--s-6);
+  position: relative;
+  z-index: 1;
+  align-items: center;
+}
+.cita {
+  margin: 0;
+}
+.cita p {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: var(--t-3xl);
+  line-height: 0.95;
+  margin-bottom: var(--s-4);
+}
+.cita footer {
+  font-family: var(--f-tecla);
+  font-size: var(--t-sm);
+  color: var(--gris-tinta);
+}
+.numero {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 4rem;
+  line-height: 1;
+  margin: 0;
+  color: var(--ladrillo);
+}
+@media (min-width: 860px) {
+  .dicenIn {
+    grid-template-columns: 7fr 4fr;
+  }
+}

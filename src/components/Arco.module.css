@@ -1,0 +1,60 @@
+.figura {
+  margin: 0;
+}
+.arco {
+  position: relative;
+  width: 100%;
+  border-radius: 50% 50% 4px 4px / 34% 34% 4px 4px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.arco img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-rodillo);
+}
+.figura:hover .arco img {
+  transform: scale(1.035);
+}
+/* viñeta cálida */
+.arco::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 60px rgba(17, 14, 11, 0.35);
+  pointer-events: none;
+}
+/* borde de vitral: verde con piezas amarillas en el arranque del arco */
+.vitral {
+  border: 9px solid var(--vitral);
+  outline: 2px solid var(--tinta);
+  outline-offset: -2px;
+  background: var(--tinta);
+}
+.vitral::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  left: -9px;
+  right: -9px;
+  top: 33%;
+  height: 14px;
+  background:
+    linear-gradient(var(--carpe), var(--carpe)) left / 9px 100% no-repeat,
+    linear-gradient(var(--carpe), var(--carpe)) right / 9px 100% no-repeat;
+  pointer-events: none;
+}
+.ladrillo {
+  border: 10px solid var(--ladrillo);
+  box-shadow: 0 0 0 2px var(--ladrillo-osc), inset 0 0 0 2px var(--ladrillo-osc);
+  background: var(--tinta);
+}
+.pie {
+  margin-top: var(--s-3);
+  font-family: var(--f-tecla);
+  font-size: var(--t-xs);
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}

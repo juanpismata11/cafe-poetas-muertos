@@ -1,0 +1,51 @@
+/* Pilar 1 · Carpe Diem — paleta muestreada de su carta, pósters y fotos */
+:root {
+  --tinta: #110e0b;
+  --tinta-2: #1d1814;
+  --carpe: #ffd701;
+  --papel: #efe9dd;
+  --papel-2: #e4dccb;
+  --gris-tinta: #5a5148;
+
+  --caliente: #c43e35;
+  --frio: #388bb7;
+  --frio-texto: #23668d;
+  --frappe: #d7ab48;
+
+  /* Pilar 3 · Ladrillo y vitral */
+  --ladrillo: #a8492a;
+  --ladrillo-osc: #7a2e17;
+  --vitral: #7fae4f;
+  --botella: #1e4636;
+  --lamina: #23262b;
+
+  /* Pilar 2 · Máquina de escribir */
+  --f-display: 'Literata', Georgia, serif;
+  --f-tecla: 'Courier Prime', 'Courier New', monospace;
+  --f-texto: 'Spectral', Georgia, serif;
+  --f-mano: 'Mansalva', 'Segoe Print', cursive;
+
+  --t-xs: 0.78rem;
+  --t-sm: 0.9rem;
+  --t-base: 1.0625rem;
+  --t-lg: 1.25rem;
+  --t-xl: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  --t-2xl: clamp(2.2rem, 1.5rem + 3vw, 3.6rem);
+  --t-3xl: clamp(2.8rem, 1.6rem + 5.6vw, 6.4rem);
+
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+  --s-9: 7rem;
+
+  --ancho: 1240px;
+  --margen: clamp(1.15rem, 4vw, 3rem);
+  --nav-h: 64px;
+
+  --ease-rodillo: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
